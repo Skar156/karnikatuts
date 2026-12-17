@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karnika Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6FB; --surface:#FFFFFF; --ink:#16233B; --muted:#52607A;
+  --accent:#1F6F54; --accent-ink:#FFFFFF; --mark:#F5B800; --line:#D6DEEA;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1726; --surface:#18233A; --ink:#EAF0FA; --muted:#A5B2C8;
+    --accent:#5FD0A2; --accent-ink:#0F1726; --mark:#F5B800; --line:#2A3752; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1726; --surface:#18233A; --ink:#EAF0FA; --muted:#A5B2C8;
+  --accent:#5FD0A2; --accent-ink:#0F1726; --mark:#F5B800; --line:#2A3752; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 56px}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;max-width:15ch}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.15rem;margin:18px 0 26px}
+.chalk{display:inline-block;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;margin-right:10px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.subject{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.subject.star{border:2px solid var(--mark)}
+.subject h3{font-size:1.25rem;margin-bottom:4px}
+.subject .lvl{color:var(--accent);font-weight:700;font-size:.95rem}
+.subject p{margin:8px 0 0;color:var(--muted);font-size:.98rem}
+.quotes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+blockquote{margin:0;background:var(--surface);border-left:6px solid var(--mark);border-radius:6px 14px 14px 6px;padding:20px 22px}
+blockquote p{margin:0 0 12px}
+blockquote footer{color:var(--muted);font-size:.95rem;font-weight:600}
+.note{font-size:.9rem;color:var(--muted);margin-top:18px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:6px}
+.contact a{font-weight:700}
+footer.site{padding:26px 0 40px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+.fh{font-size:1.3rem;margin:34px 0 14px}
+.fb{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fb label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.fb .full{grid-column:1/-1}
+.fb input,.fb select,.fb textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.acts .btn{margin-bottom:8px}
+@media (max-width:520px){nav a{margin:0 14px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#home">Karnika Tutorials</a>
+    <nav><a href="#subjects">Subjects</a><a href="#feedback">Parent feedback</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <h1>ICSE home tuition that <span class="chalk">makes sense</span></h1>
+      <p>One-to-one home tuition for Classes 6 to 12 in Maths, Physics, Chemistry, Biology, History, Civics and Geography, with clear explanations and regular practice.</p>
+      <a class="btn" href="#contact">Ask about home tuition</a>
+      <a class="btn alt" href="#feedback">Read parent feedback</a>
+    </div>
+
+    <section id="subjects">
+      <h2>Subjects I teach</h2>
+      <p class="sub">Taught at home, one to one, following the ICSE syllabus.</p>
+      <div class="grid" id="subjectGrid"></div>
+    </section>
+
+    <section id="practice">
+      <h2>Worksheets and practice quizzes</h2>
+      <p class="sub">Practice after every chapter, and close tracking of mistakes for Classes 8, 9 and 10.</p>
+      <div class="grid">
+        <div class="subject"><h3>Chapter worksheets</h3><div class="lvl">Classes 6 to 12</div><p>A worksheet after every chapter, so each topic is practised before moving on.</p></div>
+        <div class="subject star"><h3>Personalised quiz website</h3><div class="lvl">Classes 8, 9 and 10</div><p>The important questions of each chapter are made into quizzes. I look at where each student goes wrong and correct those mistakes.</p></div>
+      </div>
+      <p id="quizWrap" style="margin-top:18px"></p>
+    </section>
+
+    <section id="feedback">
+      <h2>What parents say</h2>
+      <p class="sub">Feedback shared by parents of my students.</p>
+      <div class="quotes" id="quoteGrid"></div>
+      <p class="note">These are sample entries until real feedback is added.</p>
+      <h3 class="fh">Are you a parent? Share your feedback</h3>
+      <form class="fb" id="fb" onsubmit="return false">
+        <label>Parent of<input id="fn" type="text" placeholder="Your child’s name" autocomplete="off"></label>
+        <label>Child’s class<select id="fc"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+        <label>Rating<select id="fr"><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Needs improvement</option></select></label>
+        <label class="full">Your feedback<textarea id="fm" rows="4" placeholder="How has the tuition helped your child?"></textarea></label>
+        <div class="full acts">
+          <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn alt" id="em" href="#">Send by email</a>
+        </div>
+        <p class="note full" id="fh" aria-live="polite" style="margin:0"></p>
+      </form>
+    </section>
+
+    <section id="student-feedback">
+      <h2>Student feedback</h2>
+      <p class="sub">Students, tell me how the classes are going. What helps you and what can be better?</p>
+      <form class="fb" onsubmit="return false">
+        <label>Your name<input id="sn" type="text" autocomplete="off"></label>
+        <label>Your class<select id="sc"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+        <label>Rating<select id="sr"><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Needs improvement</option></select></label>
+        <label class="full">Your feedback<textarea id="sm" rows="4" placeholder="Type your feedback here"></textarea></label>
+        <div class="full acts">
+          <a class="btn" id="swa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn alt" id="sem" href="#">Send by email</a>
+        </div>
+        <p class="note full" id="sh" aria-live="polite" style="margin:0"></p>
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="sub">Message me to ask about timings, fees and availability in your area.</p>
+      <div class="contact">
+        <div>Phone / WhatsApp: <a href="tel:+919108628782">+91 91086 28782</a></div>
+        <div>Email: <a href="mailto:karnikatuts@gmail.com">karnikatuts@gmail.com</a></div>
+        <div>Area covered: Basavanagudi, Bengaluru 560004</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">© <span id="yr"></span> Karnika Tutorials. All rights reserved.</footer>
+</div>
+
+<script>
+// Edit these two lists to change what the site shows.
+const WA_NUMBER = "919108628782"; // WhatsApp number with country code, no + or spaces
+const QUIZ_URL = "https://skarnika666-prog.github.io/karnika/";
+const EMAIL = "karnikatuts@gmail.com";
+const subjects = [
+  {name:"Mathematics", level:"Classes 6 to 12", note:"My strongest subject. Concepts first, then plenty of practice.", star:true},
+  {name:"Physics", level:"Classes 6 to 12", note:"Clear explanations of concepts, numericals and diagrams."},
+  {name:"Chemistry", level:"Classes 6 to 12", note:"Equations, reactions and numericals made simple."},
+  {name:"Biology", level:"Classes 6 to 12", note:"Diagrams, processes and easy ways to remember them."},
+  {name:"History", level:"ICSE syllabus", note:"Events and dates explained as a story."},
+  {name:"Civics", level:"ICSE syllabus", note:"Government and citizenship in plain language."},
+  {name:"Geography", level:"ICSE syllabus", note:"Maps, climate and resources with easy revision."}
+];
+const feedback = [
+  {text:"Sample: My daughter’s confidence in maths has improved a lot. The explanations are clear and patient.", who:"Parent of a Class 8 student"},
+  {text:"Sample: We saw better marks within two months, and we get regular updates on progress.", who:"Parent of a Class 6 student"},
+  {text:"Sample: My son now enjoys studying science instead of dreading it.", who:"Parent of a Class 9 student"}
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("subjectGrid").innerHTML = subjects.map(s =>
+  `<div class="subject${s.star?" star":""}"><h3>${esc(s.name)}</h3><div class="lvl">${esc(s.level)}</div><p>${esc(s.note)}</p></div>`).join("");
+document.getElementById("quoteGrid").innerHTML = feedback.map(f =>
+  `<blockquote><p>${esc(f.text)}</p><footer>${esc(f.who)}</footer></blockquote>`).join("");
+
+const $ = id => document.getElementById(id);
+function buildMsg(){
+  const n = $("fn").value.trim() || "name not given";
+  return `Feedback for Karnika Tutorials\nParent of: ${n}\nChild’s class: ${$("fc").value}\nRating: ${$("fr").value}/5\n\n${$("fm").value.trim()}`;
+}
+function refresh(){
+  const m = encodeURIComponent(buildMsg());
+  $("wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + m;
+  $("em").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Parent feedback") + "&body=" + m;
+}
+["fn","fc","fr","fm"].forEach(id => $(id).addEventListener("input", refresh));
+["wa","em"].forEach(id => $(id).addEventListener("click", e => {
+  if(!$("fm").value.trim()){ e.preventDefault(); $("fh").textContent = "Please write your feedback first."; $("fm").focus(); }
+}));
+refresh();
+const sMsg=()=>`Student feedback for Karnika Tutorials\nName: ${$("sn").value.trim()||"name not given"}\nClass: ${$("sc").value}\nRating: ${$("sr").value}/5\n\n${$("sm").value.trim()}`;
+function sRefresh(){const m=encodeURIComponent(sMsg());$("swa").href="https://wa.me/"+WA_NUMBER+"?text="+m;$("sem").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Student feedback")+"&body="+m;}
+["sn","sc","sr","sm"].forEach(id=>$(id).addEventListener("input",sRefresh));
+["swa","sem"].forEach(id=>$(id).addEventListener("click",e=>{if(!$("sm").value.trim()){e.preventDefault();$("sh").textContent="Please write your feedback first.";$("sm").focus();}}));
+sRefresh();
+if(QUIZ_URL.startsWith("https://")){const a=document.createElement("a");a.className="btn";a.href=QUIZ_URL;a.target="_blank";a.rel="noopener";a.textContent="Open the quiz website";document.getElementById("quizWrap").appendChild(a);}
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
