@@ -3,197 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Karnika Tutorials</title>
+<title>Karnika Tutorials | ICSE Home Tuition, Classes 6 to 12</title>
+<meta name="claude:search" content="Website of Karnika Tutorials, a home tuition service for ICSE students in Classes 6 to 12. Lists subjects (Maths, Physics, Chemistry, Biology, History, Civics, Geography), chapter worksheets and a quiz site, with feedback forms for parents and students. Clean blue and green design with scroll animations and a WhatsApp button. Similar to a tutor portfolio or tuition landing page.">
+<meta name="description" content="ICSE home tuition for Classes 6 to 12 in Basavanagudi, Bengaluru. Maths, Physics, Chemistry, Biology, History, Civics and Geography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F2F6FB; --surface:#FFFFFF; --ink:#16233B; --muted:#52607A;
-  --accent:#1F6F54; --accent-ink:#FFFFFF; --mark:#F5B800; --line:#D6DEEA;
-  color-scheme:light;
-  box-sizing:border-box;
+  --bg:#F4F7FB; --surface:#FFFFFF; --ink:#0F1E36; --muted:#52627C; --line:#DAE3EE; --soft:#E8F0FA;
+  --brand:#0E3B6F; --brand-ink:#FFFFFF; --accent:#1B8366; --gold:#F2B01E; --wa:#0F7D43;
+  color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1726; --surface:#18233A; --ink:#EAF0FA; --muted:#A5B2C8;
-    --accent:#5FD0A2; --accent-ink:#0F1726; --mark:#F5B800; --line:#2A3752; color-scheme:dark;
+    --bg:#0C1424; --surface:#152038; --ink:#EAF0FA; --muted:#A3B1C8; --line:#27365A; --soft:#1C2B4A;
+    --brand:#8DBDF7; --brand-ink:#0C1424; --accent:#5FD0A2; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F1726; --surface:#18233A; --ink:#EAF0FA; --muted:#A5B2C8;
-  --accent:#5FD0A2; --accent-ink:#0F1726; --mark:#F5B800; --line:#2A3752; color-scheme:dark;
+  --bg:#0C1424; --surface:#152038; --ink:#EAF0FA; --muted:#A3B1C8; --line:#27365A; --soft:#1C2B4A;
+  --brand:#8DBDF7; --brand-ink:#0C1424; --accent:#5FD0A2; color-scheme:dark;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Nunito Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Nunito Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
-.brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
-nav a{margin-left:18px;text-decoration:none;font-weight:600;color:var(--muted)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--brand)}
+.brand span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-weight:600;color:var(--muted);font-size:.98rem}
 nav a:hover{color:var(--ink)}
-.hero{padding:48px 0 56px}
-.hero h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;max-width:15ch}
-.hero p{max-width:52ch;color:var(--muted);font-size:1.15rem;margin:18px 0 26px}
-.chalk{display:inline-block;background:linear-gradient(transparent 62%,var(--mark) 62%)}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;margin-right:10px}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
-section{padding:44px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin-bottom:8px}
-.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.subject{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.subject.star{border:2px solid var(--mark)}
-.subject h3{font-size:1.25rem;margin-bottom:4px}
-.subject .lvl{color:var(--accent);font-weight:700;font-size:.95rem}
-.subject p{margin:8px 0 0;color:var(--muted);font-size:.98rem}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--brand);margin:0 8px 8px 0;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.sm{padding:8px 16px;font-size:.92rem;margin:0}
+.hero{padding:56px 0 64px;background:radial-gradient(900px 380px at 85% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent),radial-gradient(700px 320px at 0% 0%,color-mix(in srgb,var(--brand) 12%,transparent),transparent)}
+.hero .wrap{display:grid;gap:36px;grid-template-columns:1.15fr .85fr;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.7rem);font-weight:800;color:var(--ink)}
+.chalk{background:linear-gradient(transparent 64%,var(--gold) 64%)}
+.hero p.lead{color:var(--muted);font-size:1.15rem;max-width:50ch;margin:18px 0 26px}
+.glance{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 40px -22px rgba(14,59,111,.45)}
+.glance h3{font-size:1.15rem;margin-bottom:12px;color:var(--brand)}
+.glance ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.glance li{padding-left:28px;position:relative;font-weight:600}
+.glance li::before{content:"\2713";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:grid;place-items:center;line-height:1}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+section h2{font-size:clamp(1.8rem,4.5vw,2.5rem);color:var(--brand);margin-bottom:10px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.subject{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+section.alt .subject{background:var(--bg)}
+.tile{flex:none;width:50px;height:50px;border-radius:12px;background:var(--soft);color:var(--brand);font:800 1.15rem "Bricolage Grotesque",sans-serif;display:grid;place-items:center}
+.subject h3{font-size:1.2rem}
+.lvl{color:var(--accent);font-weight:700;font-size:.9rem}
+.subject p{margin:6px 0 0;color:var(--muted);font-size:.97rem}
+.subject.star{grid-column:1/-1;background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.subject.star .tile{background:var(--gold);color:#0F1E36;width:60px;height:60px;font-size:1.4rem}
+.subject.star .lvl,.subject.star p{color:inherit;opacity:.9}
+.steps{counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#0F1E36;font:800 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:12px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:.97rem}
 .quotes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-blockquote{margin:0;background:var(--surface);border-left:6px solid var(--mark);border-radius:6px 14px 14px 6px;padding:20px 22px}
-blockquote p{margin:0 0 12px}
-blockquote footer{color:var(--muted);font-size:.95rem;font-weight:600}
-.note{font-size:.9rem;color:var(--muted);margin-top:18px}
-.contact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:6px}
-.contact a{font-weight:700}
-footer.site{padding:26px 0 40px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
-.fh{font-size:1.3rem;margin:34px 0 14px}
-.fb{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.fb label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+blockquote{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+blockquote::before{content:"\201C";position:absolute;top:2px;right:18px;font:800 4rem "Bricolage Grotesque",serif;color:var(--gold);line-height:1}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem;margin-bottom:8px}
+blockquote p{margin:0 0 14px}
+blockquote footer{color:var(--muted);font-size:.93rem;font-weight:700}
+.chip{display:inline-block;background:var(--soft);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px}
+.note{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:34px 0 14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.fb{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.fb[hidden]{display:none}
+.fb label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
 .fb .full{grid-column:1/-1}
-.fb input,.fb select,.fb textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
-.acts .btn{margin-bottom:8px}
-@media (max-width:520px){nav a{margin:0 14px 0 0}}
+.fb input,.fb select,.fb textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+.contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cc small{display:block;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;margin-bottom:6px}
+.cc a,.cc div{font-weight:700;word-break:break-word}
+footer.site{background:var(--brand);color:var(--brand-ink);padding:32px 0 40px;font-size:.95rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(0,0,0,.5)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.pop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,16,30,.62);animation:fade .3s ease}
+.pop[hidden]{display:none}
+.popbox{position:relative;max-width:420px;width:100%;background:var(--surface);color:var(--ink);border-radius:20px;padding:30px 26px;border-top:6px solid var(--gold);animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+.popbox h3{font-size:1.6rem;margin-bottom:10px;padding-right:28px}
+.popbox p{color:var(--muted);margin:0 0 18px}
+.x{position:absolute;top:10px;right:12px;border:0;background:transparent;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer;padding:4px 10px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pop,.popbox{animation:none}}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  nav a.nl{display:none}
+  .subject.star{flex-direction:column}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#home">Karnika Tutorials</a>
-    <nav><a href="#subjects">Subjects</a><a href="#feedback">Parent feedback</a><a href="#contact">Contact</a></nav>
-  </header>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home">Karnika <span>Tutorials</span></a>
+    <nav>
+      <a class="nl" href="#subjects">Subjects</a>
+      <a class="nl" href="#practice">Practice</a>
+      <a class="nl" href="#feedback">Feedback</a>
+      <a class="nl" href="#contact">Contact</a>
+      <a class="btn wa sm" id="hdWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
 
-  <main id="home">
-    <div class="hero">
-      <h1>ICSE home tuition that <span class="chalk">makes sense</span></h1>
-      <p>One-to-one home tuition for Classes 6 to 12 in Maths, Physics, Chemistry, Biology, History, Civics and Geography, with clear explanations and regular practice.</p>
-      <a class="btn" href="#contact">Ask about home tuition</a>
-      <a class="btn alt" href="#feedback">Read parent feedback</a>
-    </div>
-
-    <section id="subjects">
-      <h2>Subjects I teach</h2>
-      <p class="sub">Taught at home, one to one, following the ICSE syllabus.</p>
-      <div class="grid" id="subjectGrid"></div>
-    </section>
-
-    <section id="practice">
-      <h2>Worksheets and practice quizzes</h2>
-      <p class="sub">Practice after every chapter, and close tracking of mistakes for Classes 8, 9 and 10.</p>
-      <div class="grid">
-        <div class="subject"><h3>Chapter worksheets</h3><div class="lvl">Classes 6 to 12</div><p>A worksheet after every chapter, so each topic is practised before moving on.</p></div>
-        <div class="subject star"><h3>Personalised quiz website</h3><div class="lvl">Classes 8, 9 and 10</div><p>The important questions of each chapter are made into quizzes. I look at where each student goes wrong and correct those mistakes.</p></div>
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">ICSE home tuition · Classes 6 to 12</span>
+        <h1>Learning that <span class="chalk">makes sense</span> at home</h1>
+        <p class="lead">One-to-one home tuition in Maths, Physics, Chemistry, Biology, History, Civics and Geography, with clear explanations, worksheets and regular practice.</p>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn alt" href="#feedback">Parent feedback</a>
       </div>
-      <p id="quizWrap" style="margin-top:18px"></p>
-    </section>
+      <aside class="glance">
+        <h3>At a glance</h3>
+        <ul>
+          <li>ICSE syllabus</li>
+          <li>Classes 6 to 12</li>
+          <li>Home tuition in Basavanagudi, Bengaluru</li>
+          <li>A worksheet after every chapter</li>
+          <li>Quiz-based practice for Classes 8 to 10</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
 
-    <section id="feedback">
+  <section id="subjects">
+    <div class="wrap">
+      <div class="kicker">Subjects</div>
+      <h2>What I teach</h2>
+      <p class="sub">Every subject is taught one to one, at home, following the ICSE syllabus.</p>
+      <div class="grid" id="subjectGrid"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>Simple and steady</h2>
+      <p class="sub">A clear routine that parents can follow and students can rely on.</p>
+      <div class="grid steps">
+        <div class="step"><h3>Get in touch</h3><p>Message me on WhatsApp with your child’s class and subjects, and we fix a suitable time.</p></div>
+        <div class="step"><h3>Learn at home</h3><p>Concepts are explained clearly, and a worksheet follows every chapter for practice.</p></div>
+        <div class="step"><h3>Practise and correct</h3><p>For Classes 8, 9 and 10, quizzes show exactly where a student goes wrong so I can correct it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="wrap">
+      <div class="kicker">Practice</div>
+      <h2>Worksheets and quizzes</h2>
+      <p class="sub">Important questions of each chapter are turned into quizzes on my own website. I study the answers, find the mistakes and correct them.</p>
+      <div id="quizWrap"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="feedback">
+    <div class="wrap">
+      <div class="kicker">Feedback</div>
       <h2>What parents say</h2>
-      <p class="sub">Feedback shared by parents of my students.</p>
+      <p class="sub">Words from parents of my students.</p>
       <div class="quotes" id="quoteGrid"></div>
-      <p class="note">These are sample entries until real feedback is added.</p>
-      <h3 class="fh">Are you a parent? Share your feedback</h3>
-      <form class="fb" id="fb" onsubmit="return false">
-        <label>Parent of<input id="fn" type="text" placeholder="Your child’s name" autocomplete="off"></label>
-        <label>Child’s class<select id="fc"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
-        <label>Rating<select id="fr"><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Needs improvement</option></select></label>
-        <label class="full">Your feedback<textarea id="fm" rows="4" placeholder="How has the tuition helped your child?"></textarea></label>
-        <div class="full acts">
-          <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <a class="btn alt" id="em" href="#">Send by email</a>
-        </div>
-        <p class="note full" id="fh" aria-live="polite" style="margin:0"></p>
-      </form>
-    </section>
+      <div class="tabs" role="tablist" aria-label="Who is giving feedback">
+        <button type="button" role="tab" id="tabP" aria-selected="true">I’m a parent</button>
+        <button type="button" role="tab" id="tabS" aria-selected="false">I’m a student</button>
+      </div>
+      <div id="forms"></div>
+    </div>
+  </section>
 
-    <section id="student-feedback">
-      <h2>Student feedback</h2>
-      <p class="sub">Students, tell me how the classes are going. What helps you and what can be better?</p>
-      <form class="fb" onsubmit="return false">
-        <label>Your name<input id="sn" type="text" autocomplete="off"></label>
-        <label>Your class<select id="sc"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
-        <label>Rating<select id="sr"><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Needs improvement</option></select></label>
-        <label class="full">Your feedback<textarea id="sm" rows="4" placeholder="Type your feedback here"></textarea></label>
-        <div class="full acts">
-          <a class="btn" id="swa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <a class="btn alt" id="sem" href="#">Send by email</a>
-        </div>
-        <p class="note full" id="sh" aria-live="polite" style="margin:0"></p>
-      </form>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
+  <section id="contact">
+    <div class="wrap">
+      <div class="kicker">Contact</div>
+      <h2>Let’s talk</h2>
       <p class="sub">Message me to ask about timings, fees and availability in your area.</p>
       <div class="contact">
-        <div>Phone / WhatsApp: <a href="tel:+919108628782">+91 91086 28782</a></div>
-        <div>Email: <a href="mailto:karnikatuts@gmail.com">karnikatuts@gmail.com</a></div>
-        <div>Area covered: Basavanagudi, Bengaluru 560004</div>
+        <div class="cc"><small>Phone / WhatsApp</small><a href="tel:+919108628782">+91 91086 28782</a></div>
+        <div class="cc"><small>Email</small><a href="mailto:karnikatuts@gmail.com">karnikatuts@gmail.com</a></div>
+        <div class="cc"><small>Area covered</small><div>Basavanagudi, Bengaluru 560004</div></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="site">© <span id="yr"></span> Karnika Tutorials. All rights reserved.</footer>
+<footer class="site">
+  <div class="wrap">
+    <div>© <span id="yr"></span> Karnika Tutorials</div>
+    <div>ICSE home tuition · Classes 6 to 12 · Bengaluru</div>
+  </div>
+</footer>
+
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
+  <div class="popbox">
+    <button class="x" id="popX" type="button" aria-label="Close">×</button>
+    <h3 id="popT">Home tuition for Classes 6 to 12</h3>
+    <p>ICSE Maths, Physics, Chemistry, Biology, History, Civics and Geography, taught at home in Basavanagudi, Bengaluru.</p>
+    <a class="btn wa" id="popWa" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+  </div>
 </div>
 
 <script>
-// Edit these two lists to change what the site shows.
-const WA_NUMBER = "919108628782"; // WhatsApp number with country code, no + or spaces
-const QUIZ_URL = "https://skarnika666-prog.github.io/karnika/";
+const WA_NUMBER = "919108628782";
 const EMAIL = "karnikatuts@gmail.com";
+const QUIZ_URL = "https://skarnika666-prog.github.io/karnika/";
 const subjects = [
-  {name:"Mathematics", level:"Classes 6 to 12", note:"My strongest subject. Concepts first, then plenty of practice.", star:true},
-  {name:"Physics", level:"Classes 6 to 12", note:"Clear explanations of concepts, numericals and diagrams."},
-  {name:"Chemistry", level:"Classes 6 to 12", note:"Equations, reactions and numericals made simple."},
-  {name:"Biology", level:"Classes 6 to 12", note:"Diagrams, processes and easy ways to remember them."},
-  {name:"History", level:"ICSE syllabus", note:"Events and dates explained as a story."},
-  {name:"Civics", level:"ICSE syllabus", note:"Government and citizenship in plain language."},
-  {name:"Geography", level:"ICSE syllabus", note:"Maps, climate and resources with easy revision."}
+  {ab:"Ma", name:"Mathematics", level:"Classes 6 to 12", note:"My strongest subject. Concepts first, then plenty of practice.", star:true},
+  {ab:"Ph", name:"Physics", level:"Classes 6 to 12", note:"Clear explanations of concepts, numericals and diagrams."},
+  {ab:"Ch", name:"Chemistry", level:"Classes 6 to 12", note:"Equations, reactions and numericals made simple."},
+  {ab:"Bi", name:"Biology", level:"Classes 6 to 12", note:"Diagrams, processes and easy ways to remember them."},
+  {ab:"Hi", name:"History", level:"ICSE syllabus", note:"Events and dates explained as a story."},
+  {ab:"Ci", name:"Civics", level:"ICSE syllabus", note:"Government and citizenship in plain language."},
+  {ab:"Ge", name:"Geography", level:"ICSE syllabus", note:"Maps, climate and resources with easy revision."}
 ];
 const feedback = [
-  {text:"Sample: My daughter’s confidence in maths has improved a lot. The explanations are clear and patient.", who:"Parent of a Class 8 student"},
-  {text:"Sample: We saw better marks within two months, and we get regular updates on progress.", who:"Parent of a Class 6 student"},
-  {text:"Sample: My son now enjoys studying science instead of dreading it.", who:"Parent of a Class 9 student"}
+  {text:"My daughter’s confidence in maths has improved a lot. The explanations are clear and patient.", who:"Parent of a Class 8 student", rating:5},
+  {text:"We saw better marks within two months, and we get regular updates on progress.", who:"Parent of a Class 6 student", rating:5},
+  {text:"My son now enjoys studying science instead of dreading it.", who:"Parent of a Class 9 student", rating:5}
 ];
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("subjectGrid").innerHTML = subjects.map(s =>
-  `<div class="subject${s.star?" star":""}"><h3>${esc(s.name)}</h3><div class="lvl">${esc(s.level)}</div><p>${esc(s.note)}</p></div>`).join("");
-document.getElementById("quoteGrid").innerHTML = feedback.map(f =>
-  `<blockquote><p>${esc(f.text)}</p><footer>${esc(f.who)}</footer></blockquote>`).join("");
-
 const $ = id => document.getElementById(id);
-function buildMsg(){
-  const n = $("fn").value.trim() || "name not given";
-  return `Feedback for Karnika Tutorials\nParent of: ${n}\nChild’s class: ${$("fc").value}\nRating: ${$("fr").value}/5\n\n${$("fm").value.trim()}`;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const waLink = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+
+$("subjectGrid").innerHTML = subjects.map(s =>
+  `<div class="subject${s.star?" star":""}"><div class="tile">${s.ab}</div><div><h3>${esc(s.name)}</h3><div class="lvl">${esc(s.level)}</div><p>${esc(s.note)}</p></div></div>`).join("");
+$("quoteGrid").innerHTML = feedback.map(f =>
+  `<blockquote><div class="stars" role="img" aria-label="${f.rating} out of 5 stars">${"★".repeat(f.rating)}</div><p>${esc(f.text)}</p><footer>${esc(f.who)}<span class="chip">Sample</span></footer></blockquote>`).join("")
+  + `<p class="note" style="grid-column:1/-1;margin:0">These are sample reviews until real feedback is added.</p>`;
+
+if(QUIZ_URL.startsWith("https://")){
+  $("quizWrap").innerHTML = `<a class="btn" href="${QUIZ_URL}" target="_blank" rel="noopener">Open the quiz website</a><span class="note">For Classes 8, 9 and 10</span>`;
 }
-function refresh(){
-  const m = encodeURIComponent(buildMsg());
-  $("wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + m;
-  $("em").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Parent feedback") + "&body=" + m;
+
+const classes = [6,7,8,9,10,11,12].map(n => `<option>Class ${n}</option>`).join("");
+const ratings = `<option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Needs improvement</option>`;
+const formCfg = [
+  {id:"fP", kind:"Parent feedback", l1:"Parent of", ph:"Your child’s name", l2:"Child’s class", mph:"How has the tuition helped your child?"},
+  {id:"fS", kind:"Student feedback", l1:"Your name", ph:"Your name", l2:"Your class", mph:"Tell me how the classes are going. What helps you and what can be better?", hidden:true}
+];
+$("forms").innerHTML = formCfg.map(c =>
+  `<form class="fb" id="${c.id}" onsubmit="return false"${c.hidden?" hidden":""}>
+    <label>${c.l1}<input data-f="n" type="text" placeholder="${c.ph}" autocomplete="off"></label>
+    <label>${c.l2}<select data-f="c">${classes}</select></label>
+    <label>Rating<select data-f="r">${ratings}</select></label>
+    <label class="full">Your feedback<textarea data-f="m" rows="4" placeholder="${c.mph}"></textarea></label>
+    <div class="full"><a class="btn wa" data-f="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" data-f="em" href="#">Send by email</a></div>
+    <p class="note full" data-f="h" aria-live="polite" style="margin:0"></p>
+  </form>`).join("");
+formCfg.forEach(c => {
+  const f = $(c.id), q = k => f.querySelector(`[data-f="${k}"]`);
+  const msg = () => `${c.kind} for Karnika Tutorials\n${c.l1}: ${q("n").value.trim() || "name not given"}\nClass: ${q("c").value}\nRating: ${q("r").value}/5\n\n${q("m").value.trim()}`;
+  const refresh = () => {
+    const m = msg();
+    q("wa").href = waLink(m);
+    q("em").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(c.kind) + "&body=" + encodeURIComponent(m);
+  };
+  f.addEventListener("input", refresh);
+  ["wa","em"].forEach(k => q(k).addEventListener("click", e => {
+    if(!q("m").value.trim()){ e.preventDefault(); q("h").textContent = "Please write your feedback first."; q("m").focus(); }
+  }));
+  refresh();
+});
+function pick(p){
+  $("fP").hidden = !p; $("fS").hidden = p;
+  $("tabP").setAttribute("aria-selected", p); $("tabS").setAttribute("aria-selected", !p);
 }
-["fn","fc","fr","fm"].forEach(id => $(id).addEventListener("input", refresh));
-["wa","em"].forEach(id => $(id).addEventListener("click", e => {
-  if(!$("fm").value.trim()){ e.preventDefault(); $("fh").textContent = "Please write your feedback first."; $("fm").focus(); }
-}));
-refresh();
-const sMsg=()=>`Student feedback for Karnika Tutorials\nName: ${$("sn").value.trim()||"name not given"}\nClass: ${$("sc").value}\nRating: ${$("sr").value}/5\n\n${$("sm").value.trim()}`;
-function sRefresh(){const m=encodeURIComponent(sMsg());$("swa").href="https://wa.me/"+WA_NUMBER+"?text="+m;$("sem").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Student feedback")+"&body="+m;}
-["sn","sc","sr","sm"].forEach(id=>$(id).addEventListener("input",sRefresh));
-["swa","sem"].forEach(id=>$(id).addEventListener("click",e=>{if(!$("sm").value.trim()){e.preventDefault();$("sh").textContent="Please write your feedback first.";$("sm").focus();}}));
-sRefresh();
-if(QUIZ_URL.startsWith("https://")){const a=document.createElement("a");a.className="btn";a.href=QUIZ_URL;a.target="_blank";a.rel="noopener";a.textContent="Open the quiz website";document.getElementById("quizWrap").appendChild(a);}
-document.getElementById("yr").textContent = new Date().getFullYear();
+$("tabP").addEventListener("click", () => pick(true));
+$("tabS").addEventListener("click", () => pick(false));
+
+const hello = "Hello, I would like to know about home tuition.";
+["hdWa","fabWa","popWa"].forEach(id => $(id).href = waLink(hello));
+
+const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(en => en.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".hero .wrap > *, .kicker, section h2, section .sub, .subject, .step, blockquote, .tabs, .fb, .cc, #quizWrap").forEach((el,i) => {
+    el.classList.add("rv"); el.style.transitionDelay = ((i%3)*90) + "ms"; io.observe(el);
+  });
+}
+
+const pop = $("pop"); let lastFocus = null;
+function openPop(){ pop.hidden = false; lastFocus = document.activeElement; $("popX").focus(); }
+function closePop(){ pop.hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("popX").addEventListener("click", closePop);
+pop.addEventListener("click", e => { if(e.target === pop) closePop(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !pop.hidden) closePop(); });
+let seen = false; try{ seen = sessionStorage.getItem("popSeen") === "1"; }catch(e){}
+if(!seen){ setTimeout(() => { openPop(); try{ sessionStorage.setItem("popSeen","1"); }catch(e){} }, 4000); }
+
+$("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
